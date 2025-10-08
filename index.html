@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Absensi - Sekolah</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Firebase compat SDK (DB + Storage) -->
+  <script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-storage-compat.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="left">
+      <img src="assets/logo.png" alt="logo" class="logo" />
+      <div>
+        <div id="titleText" class="title">ABSENSI SMA LANGLANGBUANA 2025</div>
+        <div id="datetime" class="muted small"></div>
+      </div>
+    </div>
+    <div class="right">
+      <a href="/admin.html" class="btn small">ADMIN</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="row center">
+        <button id="kelasBtn" class="btn">KELAS</button>
+        <button id="namaBtn" class="btn">NAMA</button>
+        <button id="ketBtn" class="btn">KETERANGAN</button>
+      </div>
+
+      <textarea id="pesan" placeholder="Pesan untuk admin (opsional)"></textarea>
+
+      <div class="file-row">
+        <label class="file-label">Upload bukti (opsional)</label>
+        <input id="bukti" type="file" accept="image/*" />
+      </div>
+
+      <div class="row center">
+        <button id="kirimBtn" class="btn primary">KONFIRMASI</button>
+      </div>
+
+      <div id="info" class="info"></div>
+    </section>
+  </main>
+
+  <!-- popup -->
+  <div id="popupOverlay" class="overlay hidden">
+    <div class="popup">
+      <h3 id="popupTitle"></h3>
+      <div id="popupContent" class="popup-list"></div>
+      <div class="row"><button id="popupClose" class="btn small">Tutup</button></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
